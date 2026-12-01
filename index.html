@@ -66,9 +66,58 @@
     .menu-toggle { display: none; width: 43px; height: 43px; border: 1px solid #e6e9ee; border-radius: 3px; background: #fff; color: var(--navy); font-size: 19px; cursor: pointer; }
 
     /* HOME HERO: the pool photo is the actual background image. The tint sits ABOVE it. */
-    .hero { min-height: 590px; position: relative; isolation: isolate; display: flex; align-items: center; overflow: hidden; color: #fff; background-image: url('assets/triumph-pool-background.jpg'); background-size: cover; background-position: center 55%; background-repeat: no-repeat; }
-    .hero::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, rgba(3,20,42,.94) 0%, rgba(5,32,62,.86) 36%, rgba(5,35,65,.49) 66%, rgba(4,25,48,.22) 100%), linear-gradient(0deg, rgba(3,20,42,.32), transparent 48%); }
-    .hero::after { content: ''; position: absolute; inset: 13px; border: 1px solid rgba(255,255,255,.2); pointer-events: none; }
+    
+/* HOMEPAGE HERO - POOL PHOTO WITH NAVY TINT */
+
+.hero {
+  min-height: 590px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: #fff;
+  background: none;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 20, 42, 0.78) 0%,
+      rgba(5, 32, 62, 0.55) 45%,
+      rgba(5, 35, 65, 0.25) 100%
+    ),
+    url("./assets/triumph-pool-background.jpg");
+
+  background-size: cover;
+  background-position: center 55%;
+  background-repeat: no-repeat;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  z-index: 2;
+  border: 1px solid rgba(255,255,255,.2);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+}
+
+.hero-note {
+  z-index: 3;
+}
+
     .hero-content { position: relative; z-index: 1; width: min(1180px, 90%); margin: 0 auto; padding: 85px 0; }
     .hero .eyebrow { color: var(--gold-light); }
     .hero h1 { max-width: 780px; margin-top: 20px; font: 600 clamp(54px, 7.2vw, 91px)/.98 var(--serif); letter-spacing: -2.5px; text-shadow: 0 3px 20px rgba(0,0,0,.15); }
